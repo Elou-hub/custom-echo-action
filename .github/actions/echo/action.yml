@@ -1,0 +1,22 @@
+name: "Custom Echo Action"
+description: "Action composite qui affiche un message"
+
+inputs:
+  message:
+    description: "Message à afficher"
+    required: true
+
+outputs:
+  echoed-message:
+    description: "Message affiché"
+    value: ${{ steps.echo-step.outputs.result }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: echo-step
+      shell: bash
+      run: |
+        echo "Message : ${{ inputs.message }}"
+        echo "result=${{ inputs.message }}" >> $GITHUB_OUTPUT
+

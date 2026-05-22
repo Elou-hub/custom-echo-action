@@ -1,0 +1,24 @@
+name: Test Custom Action
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-action:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use custom action
+        id: custom
+        uses: ./.github/actions/echo
+        with:
+          message: "Bonjour depuis TP10"
+
+      - name: Display output
+        run: |
+          echo "Output : ${{ steps.custom.outputs.echoed-message }}"
